@@ -1,0 +1,524 @@
+has_error: False
+module
+  class_definition
+    identifier "Product"
+    block
+      function_definition
+        identifier "__init__"
+        parameters
+          identifier "self"
+          typed_parameter
+            identifier "product_id"
+            type
+              identifier "int"
+          typed_parameter
+            identifier "name"
+            type
+              identifier "str"
+          typed_parameter
+            identifier "price"
+            type
+              identifier "float"
+        block
+          expression_statement
+            assignment
+              attribute
+                identifier "self"
+                identifier "product_id"
+              identifier "product_id"
+          expression_statement
+            assignment
+              attribute
+                identifier "self"
+                identifier "name"
+              identifier "name"
+          expression_statement
+            assignment
+              attribute
+                identifier "self"
+                identifier "price"
+              identifier "price"
+  class_definition
+    identifier "Order"
+    block
+      function_definition
+        identifier "__init__"
+        parameters
+          identifier "self"
+          typed_parameter
+            identifier "customer"
+            type
+              identifier "str"
+        block
+          expression_statement
+            assignment
+              attribute
+                identifier "self"
+                identifier "customer"
+              identifier "customer"
+          expression_statement
+            assignment
+              attribute
+                identifier "self"
+                identifier "items"
+              list
+          expression_statement
+            assignment
+              attribute
+                identifier "self"
+                identifier "total"
+              float "0.0"
+      function_definition
+        identifier "add_item"
+        parameters
+          identifier "self"
+          typed_parameter
+            identifier "product"
+            type
+              identifier "Product"
+          typed_parameter
+            identifier "quantity"
+            type
+              identifier "int"
+        block
+          if_statement
+            comparison_operator
+              identifier "quantity"
+              integer "0"
+            block
+              raise_statement
+                call
+                  identifier "ValueError"
+                  argument_list
+                    string
+                      string_start """
+                      string_content "Quantity must be positive"
+                      string_end """
+          expression_statement
+            call
+              attribute
+                attribute
+                  identifier "self"
+                  identifier "items"
+                identifier "append"
+              argument_list
+                dictionary
+                  pair
+                    string
+                      string_start """
+                      string_content "product"
+                      string_end """
+                    identifier "product"
+                  pair
+                    string
+                      string_start """
+                      string_content "quantity"
+                      string_end """
+                    identifier "quantity"
+          expression_statement
+            augmented_assignment
+              attribute
+                identifier "self"
+                identifier "total"
+              binary_operator
+                attribute
+                  identifier "product"
+                  identifier "price"
+                identifier "quantity"
+      function_definition
+        identifier "apply_discount"
+        parameters
+          identifier "self"
+          typed_parameter
+            identifier "percentage"
+            type
+              identifier "float"
+        type
+          identifier "float"
+        block
+          if_statement
+            boolean_operator
+              comparison_operator
+                identifier "percentage"
+                integer "0"
+              comparison_operator
+                identifier "percentage"
+                integer "100"
+            block
+              raise_statement
+                call
+                  identifier "ValueError"
+                  argument_list
+                    string
+                      string_start """
+                      string_content "Invalid discount"
+                      string_end """
+          expression_statement
+            assignment
+              identifier "discount"
+              binary_operator
+                binary_operator
+                  attribute
+                    identifier "self"
+                    identifier "total"
+                  identifier "percentage"
+                integer "100"
+          return_statement
+            binary_operator
+              attribute
+                identifier "self"
+                identifier "total"
+              identifier "discount"
+      function_definition
+        identifier "calculate_tax"
+        parameters
+          identifier "self"
+          typed_parameter
+            identifier "tax_rate"
+            type
+              identifier "float"
+        type
+          identifier "float"
+        block
+          expression_statement
+            assignment
+              identifier "tax"
+              binary_operator
+                attribute
+                  identifier "self"
+                  identifier "total"
+                identifier "tax_rate"
+          return_statement
+            identifier "tax"
+  class_definition
+    identifier "OrderService"
+    block
+      function_definition
+        identifier "__init__"
+        parameters
+          identifier "self"
+        block
+          expression_statement
+            assignment
+              attribute
+                identifier "self"
+                identifier "orders"
+              list
+      function_definition
+        identifier "create_order"
+        parameters
+          identifier "self"
+          typed_parameter
+            identifier "customer"
+            type
+              identifier "str"
+        type
+          identifier "Order"
+        block
+          expression_statement
+            assignment
+              identifier "order"
+              call
+                identifier "Order"
+                argument_list
+                  identifier "customer"
+          expression_statement
+            call
+              attribute
+                attribute
+                  identifier "self"
+                  identifier "orders"
+                identifier "append"
+              argument_list
+                identifier "order"
+          return_statement
+            identifier "order"
+      function_definition
+        identifier "process_order"
+        parameters
+          identifier "self"
+          typed_parameter
+            identifier "order"
+            type
+              identifier "Order"
+          typed_parameter
+            identifier "discount"
+            type
+              identifier "float"
+        block
+          if_statement
+            comparison_operator
+              attribute
+                identifier "order"
+                identifier "total"
+              integer "100000"
+            block
+              expression_statement
+                assignment
+                  identifier "final_price"
+                  call
+                    attribute
+                      identifier "order"
+                      identifier "apply_discount"
+                    argument_list
+                      identifier "discount"
+            else_clause
+              block
+                expression_statement
+                  assignment
+                    identifier "final_price"
+                    attribute
+                      identifier "order"
+                      identifier "total"
+          expression_statement
+            assignment
+              identifier "tax"
+              call
+                attribute
+                  identifier "order"
+                  identifier "calculate_tax"
+                argument_list
+                  string
+                    string_start """
+                    string_content "0.11"
+                    string_end """
+          return_statement
+            binary_operator
+              identifier "final_price"
+              identifier "tax"
+      function_definition
+        identifier "find_order"
+        parameters
+          identifier "self"
+          typed_parameter
+            identifier "order_id"
+            type
+              identifier "int"
+        block
+          for_statement
+            identifier "order"
+            attribute
+              identifier "self"
+              identifier "orders"
+            block
+              if_statement
+                comparison_operator
+                  attribute
+                    identifier "order"
+                    identifier "id"
+                  identifier "order_id"
+                block
+                  return_statement
+                    identifier "order"
+          return_statement
+            none "None"
+      function_definition
+        identifier "generate_report"
+        parameters
+          identifier "self"
+        block
+          expression_statement
+            assignment
+              identifier "report"
+              list
+          for_statement
+            identifier "order"
+            attribute
+              identifier "self"
+              identifier "orders"
+            block
+              expression_statement
+                assignment
+                  identifier "customer_name"
+                  attribute
+                    identifier "order"
+                    identifier "customer"
+              expression_statement
+                assignment
+                  identifier "total_price"
+                  attribute
+                    identifier "order"
+                    identifier "total"
+              expression_statement
+                call
+                  attribute
+                    identifier "report"
+                    identifier "append"
+                  argument_list
+                    dictionary
+                      pair
+                        string
+                          string_start """
+                          string_content "customer"
+                          string_end """
+                        identifier "customer_name"
+                      pair
+                        string
+                          string_start """
+                          string_content "total"
+                          string_end """
+                        identifier "total_price"
+                      pair
+                        string
+                          string_start """
+                          string_content "status"
+                          string_end """
+                        identifier "order_status"
+          return_statement
+            identifier "report"
+  function_definition
+    identifier "calculate_bulk_price"
+    parameters
+      typed_parameter
+        identifier "products"
+        type
+          identifier "list"
+      typed_parameter
+        identifier "discount"
+        type
+          identifier "float"
+    type
+      identifier "float"
+    block
+      expression_statement
+        assignment
+          identifier "total"
+          integer "0"
+      for_statement
+        identifier "product"
+        identifier "products"
+        block
+          expression_statement
+            augmented_assignment
+              identifier "total"
+              binary_operator
+                attribute
+                  identifier "product"
+                  identifier "price"
+                attribute
+                  identifier "product"
+                  identifier "quantity"
+      if_statement
+        comparison_operator
+          identifier "discount"
+          integer "0"
+        block
+          expression_statement
+            assignment
+              identifier "total"
+              binary_operator
+                identifier "total"
+                identifier "discount"
+      return_statement
+        binary_operator
+          string
+            string_start """
+            string_content "Total: "
+            string_end """
+          identifier "total"
+  function_definition
+    identifier "main"
+    parameters
+    block
+      expression_statement
+        assignment
+          identifier "service"
+          call
+            identifier "OrderService"
+            argument_list
+      expression_statement
+        assignment
+          identifier "product1"
+          call
+            identifier "Product"
+            argument_list
+              integer "101"
+              string
+                string_start """
+                string_content "Laptop"
+                string_end """
+              integer "7500000"
+      expression_statement
+        assignment
+          identifier "product2"
+          call
+            identifier "Product"
+            argument_list
+              integer "102"
+              string
+                string_start """
+                string_content "Mouse"
+                string_end """
+              integer "150000"
+      expression_statement
+        assignment
+          identifier "order"
+          call
+            attribute
+              identifier "service"
+              identifier "create_order"
+            argument_list
+              string
+                string_start """
+                string_content "Customer A"
+                string_end """
+      expression_statement
+        call
+          attribute
+            identifier "order"
+            identifier "add_item"
+          argument_list
+            identifier "product1"
+            integer "1"
+      expression_statement
+        call
+          attribute
+            identifier "order"
+            identifier "add_item"
+          argument_list
+            identifier "product2"
+            integer "2"
+      expression_statement
+        assignment
+          identifier "final_price"
+          call
+            attribute
+              identifier "service"
+              identifier "process_order"
+            argument_list
+              identifier "order"
+              integer "10"
+      expression_statement
+        call
+          identifier "print"
+          argument_list
+            string
+              string_start """
+              string_content "Final Price:"
+              string_end """
+            identifier "final_price"
+      expression_statement
+        assignment
+          identifier "report"
+          call
+            attribute
+              identifier "service"
+              identifier "generate_report"
+            argument_list
+      expression_statement
+        call
+          identifier "print"
+          argument_list
+            identifier "report"
+  if_statement
+    comparison_operator
+      identifier "__name__"
+      string
+        string_start """
+        string_content "__main__"
+        string_end """
+    block
+      expression_statement
+        call
+          identifier "main"
+          argument_list
